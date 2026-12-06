@@ -1,10 +1,45 @@
 /**
  * Midusara IT Solutions & CCTV — Core Application Script
- * Handles Shared Header/Footer, Persistent Cart, Checkout, Quick-View & Animations
+ * Handles Dynamic Brand Sync, Shared Header/Footer, Persistent Cart, Checkout, Quick-View & Animations
  */
 
 (function () {
   const CART_KEY = "midusara_cctv_cart_v1";
+  const OVERRIDE_KEY = "midusara_site_data_override_v1";
+
+  // Apply local editor preview override if present on this machine
+  try {
+    const savedOverride = localStorage.getItem(OVERRIDE_KEY);
+    if (savedOverride) {
+      window.MIDUSARA_DATA = JSON.parse(savedOverride);
+    }
+  } catch (e) {}
+
+  function getBrand() {
+    return (
+      (window.MIDUSARA_DATA && window.MIDUSARA_DATA.brand) || {
+        name: "Midusara IT Solutions & CCTV",
+        shortName: "Midusara",
+        tagline: "Precision Surveillance & Enterprise IT Engineering",
+        phone: "+94 77 458 9210",
+        whatsappNumber: "94774589210",
+        email: "sales@midusara.lk",
+        address: "No. 142, High Level Road, Maharagama, Colombo, Sri Lanka",
+        hours: "Mon - Sat: 8:30 AM – 7:00 PM | Sun: By Appointment"
+      }
+    );
+  }
+
+  function getTelHref() {
+    const brand = getBrand();
+    return "tel:" + String(brand.phone || "").replace(/\s+/g, "");
+  }
+
+  function getWaUrl(message) {
+    const brand = getBrand();
+    const num = String(brand.whatsappNumber || "94774589210").replace(/\D/g, "");
+    return `https://wa.me/${num}?text=${encodeURIComponent(message)}`;
+  }
 
   function formatLKR(amount) {
     return "Rs. " + Number(amount).toLocaleString("en-LK");
@@ -123,6 +158,7 @@
   function injectHeader() {
     const mount = document.getElementById("site-header");
     if (!mount) return;
+    const brand = getBrand();
     const currentPage = document.body.dataset.page || "home";
 
     const navItems = [
@@ -163,14 +199,14 @@
           <div class="flex items-center gap-6">
             <span class="flex items-center gap-1.5 text-emerald-400">
               <span class="w-2 h-2 rounded-full bg-emerald-400 live-dot"></span>
-              Islandwide Installation & 24/7 Support
+              Islandwide Installation &amp; 24/7 Support
             </span>
-            <span>Free Site Survey in Colombo & Suburbs</span>
+            <span>${brand.hours}</span>
           </div>
           <div class="flex items-center gap-5 font-mono-tech">
-            <a href="tel:+94774589210" class="hover:text-cyan-400 transition-colors">Hotline: +94 77 458 9210</a>
+            <a href="${getTelHref()}" class="hover:text-cyan-400 transition-colors">Hotline: ${brand.phone}</a>
             <span class="text-slate-600">|</span>
-            <a href="mailto:sales@midusara.lk" class="hover:text-cyan-400 transition-colors">sales@midusara.lk</a>
+            <a href="mailto:${brand.email}" class="hover:text-cyan-400 transition-colors">${brand.email}</a>
           </div>
         </div>
       </div>
@@ -187,11 +223,11 @@
               <span class="absolute -top-1 -right-1 w-3 h-3 rounded-full bg-emerald-400 border-2 border-slate-950"></span>
             </div>
             <div>
-              <div class="font-display font-bold text-base sm:text-lg tracking-tight text-white leading-none">
-                MIDUSARA
+              <div class="font-display font-bold text-base sm:text-lg tracking-tight text-white leading-none uppercase">
+                ${brand.shortName}
               </div>
               <div class="text-[10px] sm:text-[11px] font-mono-tech uppercase tracking-widest text-cyan-400 mt-0.5">
-                IT Solutions & CCTV
+                IT Solutions &amp; CCTV
               </div>
             </div>
           </a>
@@ -228,8 +264,8 @@
         <div id="mobile-menu-panel" class="hidden lg:hidden border-t border-white/10 bg-slate-950/95 px-4 py-4 space-y-1.5">
           ${mobileLinks}
           <div class="pt-3 mt-3 border-t border-white/10 flex flex-col gap-2">
-            <a href="tel:+94774589210" class="flex items-center justify-center gap-2 py-2.5 rounded-xl bg-emerald-500/15 border border-emerald-500/30 text-emerald-300 text-sm font-semibold">
-              Call Hotline: +94 77 458 9210
+            <a href="${getTelHref()}" class="flex items-center justify-center gap-2 py-2.5 rounded-xl bg-emerald-500/15 border border-emerald-500/30 text-emerald-300 text-sm font-semibold">
+              Call Hotline: ${brand.phone}
             </a>
           </div>
         </div>
@@ -256,6 +292,7 @@
   function injectFooter() {
     const mount = document.getElementById("site-footer");
     if (!mount) return;
+    const brand = getBrand();
 
     mount.innerHTML = `
       <footer class="bg-slate-950 border-t border-white/10 pt-16 pb-8">
@@ -269,12 +306,12 @@
                   </svg>
                 </div>
                 <div>
-                  <div class="font-display font-bold text-lg text-white leading-none">MIDUSARA</div>
-                  <div class="text-[11px] font-mono-tech uppercase tracking-widest text-cyan-400">IT Solutions & CCTV</div>
+                  <div class="font-display font-bold text-lg text-white leading-none uppercase">${brand.shortName}</div>
+                  <div class="text-[11px] font-mono-tech uppercase tracking-widest text-cyan-400">IT Solutions &amp; CCTV</div>
                 </div>
               </div>
               <p class="text-sm text-slate-400 leading-relaxed mb-5">
-                Sri Lanka's trusted engineering partner for 4K AI CCTV surveillance, solar 4G off-grid security, structured networking, and enterprise IT maintenance.
+                ${brand.tagline} — Sri Lanka's trusted engineering partner for 4K AI CCTV surveillance, solar 4G off-grid security, and enterprise IT.
               </p>
               <div class="inline-flex items-center gap-2 px-3 py-1.5 rounded-lg bg-emerald-500/10 border border-emerald-500/25 text-xs font-medium text-emerald-400">
                 <span class="w-2 h-2 rounded-full bg-emerald-400 live-dot"></span>
@@ -288,8 +325,8 @@
                 <li><a href="index.html" class="hover:text-cyan-400 transition-colors">Home</a></li>
                 <li><a href="products.html" class="hover:text-cyan-400 transition-colors">Shop CCTV Cameras</a></li>
                 <li><a href="packages.html" class="hover:text-cyan-400 transition-colors">Complete CCTV Packages</a></li>
-                <li><a href="services.html" class="hover:text-cyan-400 transition-colors">IT & Networking Services</a></li>
-                <li><a href="about.html" class="hover:text-cyan-400 transition-colors">About & Past Projects</a></li>
+                <li><a href="services.html" class="hover:text-cyan-400 transition-colors">IT &amp; Networking Services</a></li>
+                <li><a href="about.html" class="hover:text-cyan-400 transition-colors">About &amp; Past Projects</a></li>
                 <li><a href="contact.html" class="hover:text-cyan-400 transition-colors">Book Free Site Survey</a></li>
               </ul>
             </div>
@@ -299,37 +336,37 @@
               <ul class="space-y-2.5 text-sm text-slate-400">
                 <li><a href="products.html?cat=bullet" class="hover:text-cyan-400 transition-colors">4K ColorVu Bullet Cameras</a></li>
                 <li><a href="products.html?cat=dome" class="hover:text-cyan-400 transition-colors">IK10 Vandal-Proof Domes</a></li>
-                <li><a href="products.html?cat=ptz" class="hover:text-cyan-400 transition-colors">Smart Wi-Fi & Dual PTZ</a></li>
+                <li><a href="products.html?cat=ptz" class="hover:text-cyan-400 transition-colors">Smart Wi-Fi &amp; Dual PTZ</a></li>
                 <li><a href="products.html?cat=solar" class="hover:text-cyan-400 transition-colors">4G LTE Solar Cameras</a></li>
-                <li><a href="products.html?cat=nvr" class="hover:text-cyan-400 transition-colors">AI NVR / DVR & WD Purple</a></li>
-                <li><a href="products.html?cat=it" class="hover:text-cyan-400 transition-colors">Gigabit PoE+ & IT Gear</a></li>
+                <li><a href="products.html?cat=nvr" class="hover:text-cyan-400 transition-colors">AI NVR / DVR &amp; WD Purple</a></li>
+                <li><a href="products.html?cat=it" class="hover:text-cyan-400 transition-colors">Gigabit PoE+ &amp; IT Gear</a></li>
               </ul>
             </div>
 
             <div>
-              <h4 class="font-display font-semibold text-white mb-4">Head Office & Hotline</h4>
+              <h4 class="font-display font-semibold text-white mb-4">Head Office &amp; Hotline</h4>
               <ul class="space-y-3 text-sm text-slate-400">
                 <li class="flex items-start gap-2.5">
                   <svg class="w-4 h-4 text-cyan-400 shrink-0 mt-0.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/><path stroke-linecap="round" stroke-linejoin="round" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
-                  <span>No. 142, High Level Road, Maharagama, Colombo</span>
+                  <span>${brand.address}</span>
                 </li>
                 <li class="flex items-center gap-2.5">
                   <svg class="w-4 h-4 text-cyan-400 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"/></svg>
-                  <a href="tel:+94774589210" class="hover:text-white font-mono-tech">+94 77 458 9210</a>
+                  <a href="${getTelHref()}" class="hover:text-white font-mono-tech">${brand.phone}</a>
                 </li>
                 <li class="flex items-center gap-2.5">
                   <svg class="w-4 h-4 text-cyan-400 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/></svg>
-                  <a href="mailto:sales@midusara.lk" class="hover:text-white">sales@midusara.lk</a>
+                  <a href="mailto:${brand.email}" class="hover:text-white">${brand.email}</a>
                 </li>
               </ul>
-              <a href="https://wa.me/94774589210?text=Hello%20Midusara%20IT%20Solutions%20%26%20CCTV%2C%20I%20would%20like%20to%20inquire%20about%20a%20CCTV%20system." target="_blank" rel="noopener" class="mt-4 inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-emerald-500/15 hover:bg-emerald-500/25 border border-emerald-500/30 text-emerald-300 text-xs font-semibold transition-colors">
+              <a href="${getWaUrl(`Hello ${brand.name}, I would like to inquire about a CCTV system.`)}" target="_blank" rel="noopener" class="mt-4 inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-emerald-500/15 hover:bg-emerald-500/25 border border-emerald-500/30 text-emerald-300 text-xs font-semibold transition-colors">
                 Chat on WhatsApp Now
               </a>
             </div>
           </div>
 
           <div class="pt-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-500">
-            <p>&copy; 2026 Midusara IT Solutions & CCTV. All rights reserved.</p>
+            <p>&copy; 2026 ${brand.name}. All rights reserved.</p>
             <p class="font-mono-tech">Authorized Partner: Hikvision • Dahua • Imou • EZVIZ • TP-Link</p>
           </div>
         </div>
@@ -342,13 +379,12 @@
      ======================================================================== */
   function injectCartAndModals() {
     if (document.getElementById("midusara-cart-drawer")) return;
+    const brand = getBrand();
 
     const wrapper = document.createElement("div");
     wrapper.innerHTML = `
-      <!-- Cart Drawer Backdrop -->
       <div id="cart-backdrop" class="fixed inset-0 z-50 bg-black/70 backdrop-blur-sm hidden opacity-0 transition-opacity duration-300"></div>
 
-      <!-- Slide-Over Cart Drawer -->
       <aside id="midusara-cart-drawer" class="fixed top-0 right-0 z-50 h-full w-full max-w-md bg-slate-950 border-l border-white/10 shadow-2xl transform translate-x-full transition-transform duration-300 flex flex-col">
         <div class="p-5 border-b border-white/10 flex items-center justify-between">
           <div>
@@ -364,7 +400,7 @@
 
         <div class="p-5 border-t border-white/10 bg-slate-900/60 space-y-4">
           <div class="flex items-center justify-between text-sm">
-            <span class="text-slate-400">Delivery (Colombo & Suburbs)</span>
+            <span class="text-slate-400">Delivery (Colombo &amp; Suburbs)</span>
             <span class="text-emerald-400 font-medium">FREE</span>
           </div>
           <div class="flex items-center justify-between">
@@ -382,13 +418,12 @@
         </div>
       </aside>
 
-      <!-- Checkout Modal -->
       <div id="checkout-modal" role="dialog" aria-modal="true" class="fixed inset-0 z-[60] hidden items-center justify-center p-4 bg-black/75 backdrop-blur-sm">
         <div class="relative w-full max-w-lg rounded-2xl bg-slate-900 border border-white/15 shadow-2xl overflow-hidden">
           <div class="p-5 border-b border-white/10 flex items-center justify-between bg-slate-950/60">
             <div>
               <h3 class="font-display font-bold text-lg text-white">Confirm Your Order</h3>
-              <p class="text-xs text-slate-400">Midusara IT Solutions & CCTV — Fast Dispatch & Setup</p>
+              <p class="text-xs text-slate-400">${brand.name} — Fast Dispatch &amp; Setup</p>
             </div>
             <button type="button" id="close-checkout-btn" class="p-2 rounded-lg hover:bg-white/10 text-slate-400 hover:text-white">
               <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
@@ -415,7 +450,7 @@
                 <select id="chk-service" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-950 border border-white/10 text-sm text-white focus:border-cyan-500 outline-none">
                   <option value="Hardware Delivery Only">Hardware Delivery Only</option>
                   <option value="Delivery + Full Installation">Delivery + Full Installation</option>
-                  <option value="Store Pickup (Maharagama)">Store Pickup (Maharagama)</option>
+                  <option value="Store Pickup">Store Pickup</option>
                 </select>
               </div>
               <div>
@@ -450,7 +485,6 @@
         </div>
       </div>
 
-      <!-- Product Quick View Modal -->
       <div id="quickview-modal" role="dialog" aria-modal="true" class="fixed inset-0 z-[60] hidden items-center justify-center p-4 bg-black/75 backdrop-blur-sm">
         <div class="relative w-full max-w-2xl rounded-2xl bg-slate-900 border border-white/15 shadow-2xl overflow-hidden max-h-[90vh] flex flex-col">
           <button type="button" id="close-quickview-btn" class="absolute top-4 right-4 z-10 p-2 rounded-lg bg-slate-950/80 hover:bg-white/10 text-slate-300 hover:text-white">
@@ -473,8 +507,7 @@
       if (e.target.id === "quickview-modal") closeQuickView();
     });
 
-    const form = document.getElementById("checkout-form");
-    form.addEventListener("submit", handleCheckoutSubmit);
+    document.getElementById("checkout-form").addEventListener("submit", handleCheckoutSubmit);
   }
 
   function openCartDrawer() {
@@ -514,7 +547,7 @@
             <svg class="w-8 h-8" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z"/></svg>
           </div>
           <h4 class="font-display font-semibold text-white mb-1">Your cart is empty</h4>
-          <p class="text-sm text-slate-400 mb-5">Browse our 4K CCTV cameras or turnkey home & office packages.</p>
+          <p class="text-sm text-slate-400 mb-5">Browse our 4K CCTV cameras or turnkey home &amp; office packages.</p>
           <a href="products.html" class="px-5 py-2.5 rounded-xl bg-cyan-500 text-slate-950 font-semibold text-sm hover:bg-cyan-400">Browse Cameras</a>
         </div>
       `;
@@ -534,266 +567,4 @@
             <div class="inline-flex items-center rounded-lg bg-slate-950 border border-white/10">
               <button type="button" data-cart-dec="${item.id}" class="px-2.5 py-1 text-slate-300 hover:text-white text-sm font-bold">-</button>
               <span class="px-2.5 text-xs font-mono-tech text-white">${item.qty}</span>
-              <button type="button" data-cart-inc="${item.id}" class="px-2.5 py-1 text-slate-300 hover:text-white text-sm font-bold">+</button>
-            </div>
-            <button type="button" data-cart-rem="${item.id}" class="text-xs text-rose-400 hover:text-rose-300 font-medium">Remove</button>
-          </div>
-        </div>
-      </div>
-    `
-      )
-      .join("");
-
-    container.querySelectorAll("[data-cart-dec]").forEach((btn) =>
-      btn.addEventListener("click", () => updateCartQty(btn.dataset.cartDec, -1))
-    );
-    container.querySelectorAll("[data-cart-inc]").forEach((btn) =>
-      btn.addEventListener("click", () => updateCartQty(btn.dataset.cartInc, 1))
-    );
-    container.querySelectorAll("[data-cart-rem]").forEach((btn) =>
-      btn.addEventListener("click", () => removeFromCart(btn.dataset.cartRem))
-    );
-  }
-
-  function sendCartToWhatsApp() {
-    const cart = getCart();
-    if (cart.length === 0) {
-      showToast("Add items to cart first!");
-      return;
-    }
-    const { subtotal } = getCartTotals();
-    const lines = cart.map((i) => `• ${i.name} × ${i.qty} = ${formatLKR(i.price * i.qty)}`).join("\n");
-    const msg = `Hello Midusara IT Solutions & CCTV,\nI would like to order:\n${lines}\n\nTotal: ${formatLKR(subtotal)}\nPlease confirm availability.`;
-    window.open(`https://wa.me/94774589210?text=${encodeURIComponent(msg)}`, "_blank", "noopener");
-  }
-
-  function openCheckoutModal() {
-    closeCartDrawer();
-    const modal = document.getElementById("checkout-modal");
-    const form = document.getElementById("checkout-form");
-    const success = document.getElementById("checkout-success");
-    const summaryBox = document.getElementById("checkout-summary-box");
-
-    form.classList.remove("hidden");
-    success.classList.add("hidden");
-
-    const cart = getCart();
-    const { subtotal } = getCartTotals();
-    summaryBox.innerHTML =
-      `<div class="font-semibold text-white mb-1">Order Summary (${cart.length} item types)</div>` +
-      cart.map((i) => `<div class="flex justify-between"><span>${i.name} × ${i.qty}</span><span class="font-mono-tech">${formatLKR(i.price * i.qty)}</span></div>`).join("") +
-      `<div class="border-t border-white/10 pt-1.5 mt-1.5 flex justify-between font-bold text-cyan-400"><span>Grand Total</span><span>${formatLKR(subtotal)}</span></div>`;
-
-    modal.classList.remove("hidden");
-    modal.classList.add("flex");
-  }
-
-  function closeCheckoutModal() {
-    const modal = document.getElementById("checkout-modal");
-    modal.classList.add("hidden");
-    modal.classList.remove("flex");
-  }
-
-  function handleCheckoutSubmit(e) {
-    e.preventDefault();
-    const name = document.getElementById("chk-name").value.trim();
-    const phone = document.getElementById("chk-phone").value.trim();
-    const address = document.getElementById("chk-address").value.trim();
-    const service = document.getElementById("chk-service").value;
-    const payment = document.getElementById("chk-payment").value;
-    const cart = getCart();
-    const { subtotal } = getCartTotals();
-    const refNo = "MDS-" + Math.floor(100000 + Math.random() * 900000);
-
-    const lines = cart.map((i) => `• ${i.name} × ${i.qty} (${formatLKR(i.price * i.qty)})`).join("\n");
-    const waText = `New Order ${refNo} — Midusara IT & CCTV\nName: ${name}\nPhone: ${phone}\nAddress: ${address}\nService: ${service}\nPayment: ${payment}\n\nItems:\n${lines}\nTotal: ${formatLKR(subtotal)}`;
-
-    document.getElementById("checkout-ref-text").innerHTML = `
-      Thank you, <strong class="text-white">${name}</strong>! Your order reference is
-      <span class="font-mono-tech text-cyan-400 font-bold">${refNo}</span>.<br/>
-      Our engineering team will contact <strong class="text-white">${phone}</strong> shortly to confirm dispatch & installation.
-    `;
-    document.getElementById("checkout-wa-confirm").href = `https://wa.me/94774589210?text=${encodeURIComponent(waText)}`;
-
-    document.getElementById("checkout-form").classList.add("hidden");
-    document.getElementById("checkout-success").classList.remove("hidden");
-    clearCart();
-  }
-
-  /* ========================================================================
-     Quick View Modal
-     ======================================================================== */
-  function openQuickView(productId) {
-    const prod = window.MIDUSARA_DATA.products.find((p) => p.id === productId);
-    if (!prod) return;
-    const modal = document.getElementById("quickview-modal");
-    const content = document.getElementById("quickview-content");
-
-    const specsRows = Object.entries(prod.specs)
-      .map(
-        ([k, v]) => `
-      <div class="flex flex-col sm:flex-row sm:justify-between py-2 border-b border-white/10 text-xs">
-        <span class="text-slate-400">${k}</span>
-        <span class="text-slate-100 font-medium sm:text-right">${v}</span>
-      </div>`
-      )
-      .join("");
-
-    content.innerHTML = `
-      <div class="grid grid-cols-1 md:grid-cols-2 gap-6 items-start">
-        <div class="rounded-xl overflow-hidden bg-slate-950 border border-white/10 hud-corners">
-          <img src="${prod.image}" alt="${prod.name}" class="w-full h-64 object-cover"/>
-        </div>
-        <div class="space-y-4">
-          <div>
-            <div class="flex items-center gap-2 text-xs font-mono-tech text-cyan-400 mb-1">
-              <span>${prod.brand}</span> • <span>SKU: ${prod.sku}</span>
-            </div>
-            <h3 class="font-display font-bold text-xl text-white">${prod.name}</h3>
-          </div>
-          <div class="flex items-baseline gap-3">
-            <span class="font-display font-bold text-2xl text-cyan-400">${formatLKR(prod.price)}</span>
-            ${prod.oldPrice ? `<span class="text-sm text-slate-500 line-through">${formatLKR(prod.oldPrice)}</span>` : ""}
-          </div>
-          <p class="text-sm text-slate-300 leading-relaxed">${prod.description}</p>
-          <div class="inline-flex items-center gap-2 px-3 py-1.5 rounded-lg bg-emerald-500/10 border border-emerald-500/25 text-xs text-emerald-400 font-medium">
-            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"/></svg>
-            ${prod.warranty}
-          </div>
-          <div class="pt-2 flex gap-3">
-            <button type="button" id="qv-add-btn" class="flex-1 py-3 rounded-xl bg-cyan-500 hover:bg-cyan-400 text-slate-950 font-bold text-sm transition-colors">
-              Add to Cart
-            </button>
-            <a href="https://wa.me/94774589210?text=${encodeURIComponent("Hello Midusara IT & CCTV, I want to buy: " + prod.name + " (" + formatLKR(prod.price) + ")")}" target="_blank" rel="noopener" class="px-4 py-3 rounded-xl bg-emerald-500/15 hover:bg-emerald-500/25 border border-emerald-500/35 text-emerald-300 font-semibold text-sm">
-              WhatsApp
-            </a>
-          </div>
-        </div>
-      </div>
-      <div class="mt-6 pt-5 border-t border-white/10">
-        <h4 class="font-display font-semibold text-sm text-white mb-2">Technical Specifications</h4>
-        <div>${specsRows}</div>
-      </div>
-    `;
-
-    document.getElementById("qv-add-btn").addEventListener("click", () => {
-      addItemById(prod.id, 1);
-      closeQuickView();
-    });
-
-    modal.classList.remove("hidden");
-    modal.classList.add("flex");
-  }
-
-  function closeQuickView() {
-    const modal = document.getElementById("quickview-modal");
-    modal.classList.add("hidden");
-    modal.classList.remove("flex");
-  }
-
-  /* ========================================================================
-     Product Card Renderer (Reusable across Home & Products pages)
-     ======================================================================== */
-  function renderProductCard(prod) {
-    const badgeStyles = {
-      cyan: "bg-cyan-500/15 text-cyan-300 border-cyan-500/30",
-      emerald: "bg-emerald-500/15 text-emerald-300 border-emerald-500/30",
-      blue: "bg-blue-500/15 text-blue-300 border-blue-500/30"
-    };
-    const bStyle = badgeStyles[prod.badgeColor] || badgeStyles.cyan;
-    const discountPct = prod.oldPrice ? Math.round(((prod.oldPrice - prod.price) / prod.oldPrice) * 100) : 0;
-
-    return `
-      <article class="glass-card rounded-2xl overflow-hidden flex flex-col">
-        <div class="relative aspect-[4/3] bg-slate-950 overflow-hidden group cursor-pointer" data-quickview="${prod.id}">
-          <img src="${prod.image}" alt="${prod.name}" loading="lazy" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"/>
-          <div class="absolute inset-0 bg-gradient-to-t from-slate-950/80 via-transparent to-transparent"></div>
-          <span class="absolute top-3 left-3 px-2.5 py-1 rounded-lg border text-[11px] font-semibold backdrop-blur-md ${bStyle}">
-            ${prod.badge}
-          </span>
-          ${discountPct > 0 ? `<span class="absolute top-3 right-3 px-2 py-1 rounded-lg bg-rose-500/90 text-white text-[11px] font-mono-tech font-bold">-${discountPct}%</span>` : ""}
-          <span class="absolute bottom-3 right-3 px-2.5 py-1 rounded-lg bg-slate-950/80 border border-white/10 text-[11px] font-medium text-slate-200 opacity-0 group-hover:opacity-100 transition-opacity">
-            Quick View
-          </span>
-        </div>
-        <div class="p-5 flex-1 flex flex-col">
-          <div class="flex items-center justify-between text-xs font-mono-tech text-slate-400 mb-1.5">
-            <span class="text-cyan-400">${prod.brand}</span>
-            <span>${prod.resolution}</span>
-          </div>
-          <h3 class="font-display font-bold text-base text-white leading-snug mb-2 cursor-pointer hover:text-cyan-400 transition-colors" data-quickview="${prod.id}">
-            ${prod.name}
-          </h3>
-          <p class="text-xs text-slate-400 mb-4 line-clamp-2">${prod.shortSpec}</p>
-          <div class="mt-auto pt-3 border-t border-white/10 flex items-center justify-between gap-3">
-            <div>
-              <div class="font-display font-bold text-lg text-white">${formatLKR(prod.price)}</div>
-              ${prod.oldPrice ? `<div class="text-xs text-slate-500 line-through">${formatLKR(prod.oldPrice)}</div>` : ""}
-            </div>
-            <button type="button" data-add-cart="${prod.id}" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-cyan-500 hover:bg-cyan-400 text-slate-950 font-bold text-xs transition-colors shadow-md shadow-cyan-500/15">
-              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 4v16m8-8H4"/></svg>
-              Add
-            </button>
-          </div>
-        </div>
-      </article>
-    `;
-  }
-
-  function bindDynamicProductEvents(root = document) {
-    root.querySelectorAll("[data-add-cart]").forEach((btn) => {
-      if (btn.dataset.bound) return;
-      btn.dataset.bound = "1";
-      btn.addEventListener("click", () => addItemById(btn.dataset.addCart, 1));
-    });
-    root.querySelectorAll("[data-quickview]").forEach((el) => {
-      if (el.dataset.bound) return;
-      el.dataset.bound = "1";
-      el.addEventListener("click", () => openQuickView(el.dataset.quickview));
-    });
-  }
-
-  /* ========================================================================
-     Scroll Reveal Observer
-     ======================================================================== */
-  function initScrollReveal() {
-    const els = document.querySelectorAll(".reveal");
-    if (!("IntersectionObserver" in window)) {
-      els.forEach((el) => el.classList.add("visible"));
-      return;
-    }
-    const observer = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((entry) => {
-          if (entry.isIntersecting) {
-            entry.target.classList.add("visible");
-            observer.unobserve(entry.target);
-          }
-        });
-      },
-      { threshold: 0.05 }
-    );
-    els.forEach((el) => observer.observe(el));
-  }
-
-  window.MidusaraApp = {
-    formatLKR,
-    addToCart,
-    addItemById,
-    openCartDrawer,
-    openQuickView,
-    renderProductCard,
-    bindDynamicProductEvents,
-    showToast
-  };
-
-  document.addEventListener("DOMContentLoaded", () => {
-    injectHeader();
-    injectFooter();
-    injectCartAndModals();
-    renderCartDrawer();
-    updateCartBadge();
-    bindDynamicProductEvents();
-    initScrollReveal();
-  });
-})();
+              <button type="button" data-cart-inc="${item.id}" class="px-2.5 py-1 text-slate-300 hover:text-white text-sm font
