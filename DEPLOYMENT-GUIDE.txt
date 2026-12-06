@@ -1,0 +1,43 @@
+==========================================================================
+MIDUSARA IT SOLUTIONS AND CCTV - DEPLOYMENT & SECURITY GUIDE
+==========================================================================
+
+1. HOW SECURITY WORKS (WHY CLIENTS & HACKERS CANNOT EDIT OR HACK IT)
+--------------------------------------------------------------------------
+- Zero Node.js / Zero PHP / Zero Database -> No SQL injection or server-side
+  exploits are possible.
+- Public pages ONLY read static data from `js/site-data.js`.
+- `admin.html` is kept ONLY on your local PC. DO NOT upload `admin.html`
+  to your live web hosting! Because `admin.html` is never on the internet,
+  no hacker or client can ever access the admin panel URL.
+
+2. WHICH FILES TO UPLOAD TO YOUR LIVE HOSTING (cPanel / Netlify / GitHub / Cloudflare)
+--------------------------------------------------------------------------
+UPLOAD THESE:
+  [x] index.html
+  [x] packages.html
+  [x] products.html
+  [x] services.html
+  [x] about.html
+  [x] contact.html
+  [x] css/
+  [x] js/
+  [x] assets/
+
+DO NOT UPLOAD THESE TO PUBLIC HOSTING:
+  [ ] admin.html          <-- KEEP ON YOUR LOCAL PC ONLY!
+  [ ] DEPLOYMENT-GUIDE.txt
+
+3. HOW TO EDIT PRICES, PACKAGES, PHOTOS, WHATSAPP, PHONE & EMAIL
+--------------------------------------------------------------------------
+Step 1: Open `admin.html` in Chrome/Edge on your PC.
+Step 2: Enter your Admin PIN (Default PIN: 123456 — change it in Tab 7!).
+Step 3: Edit any price, package, product, photo (upload from PC), phone,
+        WhatsApp number, email, or offer banner.
+Step 4: Click "Live Preview Site" to check your changes.
+Step 5: To update your live website, choose either:
+        - Click "Download site-data.js" -> replace `js/site-data.js` in your
+          hosting / Netlify / cPanel folder.
+        - OR (if using GitHub Pages / Netlify / Cloudflare via GitHub), use
+          Tab 7 "Publish Live to GitHub Now" for 1-click live updates!
+==========================================================================

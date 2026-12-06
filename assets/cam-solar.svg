@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 420" fill="none">
+  <rect width="600" height="420" rx="24" fill="#0b1221"/>
+  <circle cx="300" cy="210" r="160" fill="#22c55e" fill-opacity="0.12"/>
+  <!-- Solar Panel -->
+  <polygon points="180,85 420,85 450,165 150,165" fill="#1d4ed8" stroke="#38bdf8" stroke-width="2.5"/>
+  <line x1="240" y1="85" x2="225" y2="165" stroke="#93c5fd" stroke-width="1.5"/>
+  <line x1="300" y1="85" x2="300" y2="165" stroke="#93c5fd" stroke-width="1.5"/>
+  <line x1="360" y1="85" x2="375" y2="165" stroke="#93c5fd" stroke-width="1.5"/>
+  <line x1="165" y1="125" x2="435" y2="125" stroke="#93c5fd" stroke-width="1.5"/>
+  <!-- Bracket & 4G Camera -->
+  <rect x="288" y="165" width="24" height="45" fill="#64748b"/>
+  <rect x="235" y="205" width="130" height="80" rx="18" fill="#f8fafc"/>
+  <circle cx="300" cy="245" r="28" fill="#0f172a" stroke="#22c55e" stroke-width="3"/>
+  <circle cx="300" cy="245" r="14" fill="#06b6d4"/>
+  <!-- Antennas -->
+  <rect x="215" y="165" width="8" height="75" rx="4" fill="#cbd5e1"/>
+  <rect x="377" y="165" width="8" height="75" rx="4" fill="#cbd5e1"/>
+  <text x="300" y="345" text-anchor="middle" fill="#4ade80" font-family="sans-serif" font-size="16" font-weight="bold">4G SIM SOLAR CCTV • NO WIFI OR POWER NEEDED</text>
+</svg>
