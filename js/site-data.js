@@ -1,6 +1,6 @@
 // =========================================================================
 // MIDUSARA IT SOLUTIONS AND CCTV - MASTER SITE DATA FILE
-// Generated via Local Admin GUI on 12/6/2026, 5:29:52 PM
+// Generated via Local Admin GUI on 12/6/2026, 5:46:14 PM
 // =========================================================================
 
 window.MIDUSARA_DATA = {
