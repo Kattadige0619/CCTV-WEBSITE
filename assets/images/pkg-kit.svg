@@ -1,0 +1,76 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" width="800" height="600">
+  <defs>
+    <radialGradient id="bg" cx="50%" cy="45%" r="65%">
+      <stop offset="0%" stop-color="#1e293b"/>
+      <stop offset="100%" stop-color="#070b14"/>
+    </radialGradient>
+    <linearGradient id="metalWhite" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#f8fafc"/>
+      <stop offset="100%" stop-color="#cbd5e1"/>
+    </linearGradient>
+    <filter id="cyanGlow">
+      <feGaussianBlur stdDeviation="3.5" result="b"/>
+      <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+  </defs>
+  <rect width="800" height="600" fill="url(#bg)"/>
+  <!-- Subtle tech rings -->
+  <circle cx="400" cy="300" r="240" fill="none" stroke="#06b6d4" stroke-opacity="0.1" stroke-width="1"/>
+  <circle cx="400" cy="300" r="180" fill="none" stroke="#3b82f6" stroke-opacity="0.12" stroke-width="1" stroke-dasharray="8 6"/>
+
+  <!-- Central NVR Box -->
+  <g transform="translate(210, 320)">
+    <rect x="0" y="0" width="380" height="90" rx="8" fill="#0f172a" stroke="#334155" stroke-width="2"/>
+    <rect x="16" y="18" width="348" height="54" rx="4" fill="#050811" stroke="#1e293b"/>
+    <circle cx="38" cy="45" r="5" fill="#10b981" filter="url(#cyanGlow)"/>
+    <circle cx="58" cy="45" r="5" fill="#06b6d4" filter="url(#cyanGlow)"/>
+    <text x="190" y="50" fill="#e2e8f0" font-family="monospace" font-size="14" font-weight="bold" text-anchor="middle">COMPLETE 4-CAM AI SECURITY KIT</text>
+  </g>
+
+  <!-- 2 Bullet Cameras (Top Left & Top Right) -->
+  <g transform="translate(115, 115)">
+    <rect x="0" y="25" width="130" height="62" rx="14" fill="url(#metalWhite)" stroke="#94a3b8" stroke-width="2"/>
+    <rect x="108" y="25" width="26" height="62" rx="6" fill="#0f172a"/>
+    <circle cx="122" cy="56" r="14" fill="#020617" stroke="#06b6d4" stroke-width="2"/>
+    <circle cx="122" cy="56" r="6" fill="#22d3ee" opacity="0.75"/>
+    <rect x="-25" y="48" width="28" height="14" rx="4" fill="#334155"/>
+    <rect x="-32" y="34" width="10" height="44" rx="3" fill="#475569"/>
+  </g>
+  <g transform="translate(555, 115)">
+    <rect x="0" y="25" width="130" height="62" rx="14" fill="url(#metalWhite)" stroke="#94a3b8" stroke-width="2"/>
+    <rect x="-4" y="25" width="26" height="62" rx="6" fill="#0f172a"/>
+    <circle cx="10" cy="56" r="14" fill="#020617" stroke="#06b6d4" stroke-width="2"/>
+    <circle cx="10" cy="56" r="6" fill="#22d3ee" opacity="0.75"/>
+    <rect x="130" y="48" width="28" height="14" rx="4" fill="#334155"/>
+    <rect x="154" y="34" width="10" height="44" rx="3" fill="#475569"/>
+  </g>
+
+  <!-- 2 Dome Cameras (Center Left & Center Right) -->
+  <g transform="translate(265, 130)">
+    <circle cx="55" cy="55" r="52" fill="url(#metalWhite)" stroke="#94a3b8" stroke-width="2"/>
+    <circle cx="55" cy="55" r="36" fill="#0b101b" stroke="#334155" stroke-width="2"/>
+    <circle cx="55" cy="55" r="16" fill="#020617" stroke="#06b6d4" stroke-width="2"/>
+    <circle cx="55" cy="55" r="7" fill="#22d3ee" opacity="0.8"/>
+  </g>
+  <g transform="translate(425, 130)">
+    <circle cx="55" cy="55" r="52" fill="url(#metalWhite)" stroke="#94a3b8" stroke-width="2"/>
+    <circle cx="55" cy="55" r="36" fill="#0b101b" stroke="#334155" stroke-width="2"/>
+    <circle cx="55" cy="55" r="16" fill="#020617" stroke="#06b6d4" stroke-width="2"/>
+    <circle cx="55" cy="55" r="7" fill="#22d3ee" opacity="0.8"/>
+  </g>
+
+  <!-- Smartphone Mobile Live View + Cable Coil -->
+  <g transform="translate(145, 435)">
+    <ellipse cx="75" cy="50" rx="68" ry="34" fill="none" stroke="#06b6d4" stroke-width="5" opacity="0.8"/>
+    <ellipse cx="75" cy="50" rx="56" ry="26" fill="none" stroke="#38bdf8" stroke-width="4" opacity="0.5"/>
+    <text x="75" y="102" fill="#94a3b8" font-family="monospace" font-size="11" text-anchor="middle">PURE COPPER CABLE</text>
+  </g>
+  <g transform="translate(470, 425)">
+    <rect x="0" y="0" width="180" height="106" rx="12" fill="#020617" stroke="#475569" stroke-width="2.5"/>
+    <rect x="10" y="8" width="160" height="90" rx="6" fill="#0f172a"/>
+    <line x1="90" y1="8" x2="90" y2="98" stroke="#1e293b" stroke-width="2"/>
+    <line x1="10" y1="53" x2="170" y2="53" stroke="#1e293b" stroke-width="2"/>
+    <circle cx="24" cy="20" r="3" fill="#10b981"/>
+    <text x="32" y="23" fill="#10b981" font-family="monospace" font-size="8">LIVE 4-CH APP</text>
+  </g>
+</svg>
