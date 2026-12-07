@@ -1,438 +1,139 @@
 <!DOCTYPE html>
-<html lang="en" class="scroll-smooth">
+<html lang="en">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Midusara IT Solutions & CCTV — 4K AI Security & Smart IT Systems</title>
-  <meta name="description" content="Midusara IT Solutions & CCTV provides Hikvision, Dahua, Imou & 4G Solar CCTV installations, NVR/DVR systems, and enterprise PoE networking across Sri Lanka." />
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet" />
+  <title>Home - 4K AI CCTV & IT Solutions | Midusara IT Solutions &amp; CCTV</title>
+  <meta name="description" content="Midusara IT Solutions and CCTV - Professional 4K CCTV Camera Installation, Smart Security Packages &amp; Enterprise IT Solutions in Sri Lanka." />
   <script src="https://cdn.tailwindcss.com"></script>
-  <link rel="stylesheet" href="assets/css/styles.css" />
-  <style>
-    body { font-family: 'Inter', sans-serif; }
-    .font-display { font-family: 'Space Grotesk', sans-serif; }
-    .font-mono-tech { font-family: 'JetBrains Mono', monospace; }
-  </style>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+  <link rel="stylesheet" href="css/style.css" />
 </head>
-<body class="bg-slate-950 text-slate-100 antialiased selection:bg-cyan-500/30 selection:text-cyan-200">
-
-  <!-- Top Offer Banner -->
-  <div id="top-offer-banner" class="bg-gradient-to-r from-cyan-950 via-slate-900 to-blue-950 border-b border-cyan-500/20 text-xs text-cyan-200 py-2 px-4 text-center">
-    <span id="offer-banner-text">Special Seasonal Offer: Free Mobile App Setup & Neat Conduit Installation on Complete CCTV Packages.</span>
-  </div>
-
-  <!-- Navigation Header -->
-  <header class="sticky top-0 z-40 bg-slate-950/85 backdrop-blur-xl border-b border-white/10">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-4">
-      <a href="index.html" class="flex items-center gap-3 shrink-0">
-        <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-cyan-400 to-blue-600 flex items-center justify-center font-display font-bold text-slate-950 text-lg">
-          M
-        </div>
-        <div>
-          <div id="nav-brand-name" class="font-display font-bold text-base sm:text-lg text-white leading-none">Midusara IT Solutions</div>
-          <div class="text-[10px] font-mono-tech text-cyan-400 tracking-wider uppercase mt-0.5">Surveillance & IT</div>
-        </div>
-      </a>
-
-      <nav class="hidden md:flex items-center gap-6 text-sm font-medium text-slate-300">
-        <a href="index.html" class="text-cyan-400 font-semibold">Home</a>
-        <a href="products.html" class="hover:text-white transition-colors">Cameras & Gear</a>
-        <a href="packages.html" class="hover:text-white transition-colors">CCTV Packages</a>
-        <a href="services.html" class="hover:text-white transition-colors">Services
-        <a href="services.html" class="hover:text-white transition-colors">Services</a>
-        <a href="about.html" class="hover:text-white transition-colors">About</a>
-        <a href="contact.html" class="hover:text-white transition-colors">Contact</a>
-      </nav>
-
-      <div class="flex items-center gap-2.5">
-        <button id="cart-open-btn" type="button" class="relative px-3.5 py-2 rounded-xl bg-white/5 hover:bg-white/10 border border-white/10 text-sm font-medium text-white flex items-center gap-2 transition-colors">
-          <span>Quote Cart</span>
-          <span id="cart-count-badge" class="px-1.5 py-0.5 text-[11px] font-mono-tech font-bold rounded-md bg-cyan-500 text-slate-950">0</span>
-        </button>
-        <button id="mobile-menu-btn" type="button" class="md:hidden p-2 rounded-xl bg-white/5 hover:bg-white/10 border border-white/10 text-slate-200" aria-label="Toggle Menu">
-          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16"/>
-          </svg>
-        </button>
-      </div>
-    </div>
-
-    <!-- Mobile Menu -->
-    <div id="mobile-menu" class="hidden md:hidden border-t border-white/10 bg-slate-950 px-4 py-3 space-y-2 text-sm">
-      <a href="index.html" class="block py-1.5 text-cyan-400 font-semibold">Home</a>
-      <a href="products.html" class="block py-1.5 text-slate-300 hover:text-white">Cameras & Gear</a>
-      <a href="packages.html" class="block py-1.5 text-slate-300 hover:text-white">CCTV Packages</a>
-      <a href="services.html" class="block py-1.5 text-slate-300 hover:text-white">Services</a>
-      <a href="about.html" class="block py-1.5 text-slate-300 hover:text-white">About</a>
-      <a href="contact.html" class="block py-1.5 text-slate-300 hover:text-white">Contact</a>
-    </div>
-  </header>
-
-  <!-- Hero Section -->
-  <section class="relative overflow-hidden pt-10 pb-16 sm:pt-14 sm:pb-24">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid lg:grid-cols-12 gap-10 items-center">
+<body class="cyber-grid min-h-screen flex flex-col">
+  <div id="top-offer-bar"></div>
+  <header id="main-navbar"></header>
+  <main class="flex-grow">
+    
+<!-- HERO SECTION -->
+<section class="relative pt-12 pb-20 lg:pt-20 lg:pb-28 overflow-hidden bg-gradient-to-b from-sky-50/70 via-white to-slate-50">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
       <div class="lg:col-span-7 space-y-6">
-        <div id="hero-badge-el" class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-cyan-500/10 border border-cyan-500/30 text-cyan-300 text-xs font-mono-tech">
-          MIDUSARA IT SOLUTIONS & CCTV • SRI LANKA
+        <div class="inline-flex items-center gap-2.5 px-4 py-2 rounded-full bg-sky-100/80 border border-sky-200 text-sky-800 text-xs font-bold tracking-wider">
+          <span class="relative flex h-2.5 w-2.5">
+            <span class="live-dot relative inline-flex rounded-full h-2.5 w-2.5 bg-red-500"></span>
+          </span>
+          <span id="hero-badge">24/7 AI SMART SECURITY &amp; IT SPECIALISTS</span>
         </div>
 
-        <h1 id="hero-title-el" class="font-display font-bold text-4xl sm:text-5xl lg:text-6xl text-white leading-[1.08] tracking-tight">
-          Crystal-Clear <span class="text-transparent bg-clip-text bg-gradient-to-r from-cyan-400 to-blue-500">4K AI Security</span> & Smart IT Systems.
+        <h1 id="hero-title" class="font-display text-4xl sm:text-5xl lg:text-6xl font-extrabold text-slate-900 leading-tight">
+          Protect What Matters Most With 4K AI Vision
         </h1>
 
-        <p id="hero-subtitle-el" class="text-slate-300 text-base sm:text-lg max-w-2xl leading-relaxed">
-          Protect your home, shop, villa, or warehouse with genuine Hikvision, Dahua, Imou & 4G Solar CCTV systems — backed by neat architectural cabling and a 2-year replacement warranty.
+        <p id="hero-subtitle" class="text-slate-600 text-base sm:text-lg leading-relaxed max-w-2xl">
+          Authorized installation of Hikvision, Dahua &amp; EZVIZ ColorVu CCTV systems, smart access control, and high-speed enterprise networking with mobile live viewing.
         </p>
 
-        <div class="flex flex-wrap items-center gap-3.5 pt-1">
-          <a href="packages.html" class="px-6 py-3.5 rounded-xl bg-cyan-500 hover:bg-cyan-400 text-slate-950 font-bold text-sm transition-colors">
-            Explore CCTV Packages
+        <div class="flex flex-wrap items-center gap-4 pt-2">
+          <a href="packages.html" class="px-7 py-4 rounded-2xl bg-gradient-to-r from-sky-600 to-blue-600 hover:from-sky-500 hover:to-blue-500 text-white font-extrabold text-sm sm:text-base shadow-lg shadow-sky-600/25 transition flex items-center gap-2">
+            View CCTV Packages <i class="fa-solid fa-arrow-right"></i>
           </a>
-          <a href="products.html" class="px-6 py-3.5 rounded-xl bg-white/5 hover:bg-white/10 border border-white/15 text-white font-semibold text-sm transition-colors">
-            Browse <span id="catalog-count-label">12</span> Products
+          <a id="hero-wa-btn" href="#" target="_blank" class="px-7 py-4 rounded-2xl bg-white hover:bg-emerald-50 border border-slate-200 hover:border-emerald-300 text-slate-900 font-bold text-sm sm:text-base shadow-sm transition flex items-center gap-2.5">
+            <i class="fa-brands fa-whatsapp text-emerald-600 text-xl"></i> Free Site Inspection
           </a>
         </div>
 
-        <div id="hero-stats-el" class="grid grid-cols-3 gap-4 pt-6 border-t border-white/10 max-w-xl">
-          <div>
-            <div class="font-display font-bold text-2xl text-white">1,250+</div>
-            <div class="text-xs text-slate-400">Sites Secured</div>
-          </div>
-          <div>
-            <div class="font-display font-bold text-2xl text-cyan-400">2 Years</div>
-            <div class="text-xs text-slate-400">Full Warranty</div>
-          </div>
-          <div>
-            <div class="font-display font-bold text-2xl text-emerald-400">24/7</div>
-            <div class="text-xs text-slate-400">Mobile Live View</div>
-          </div>
+        <div class="pt-4 flex flex-wrap items-center gap-6 text-xs sm:text-sm text-slate-600 font-semibold">
+          <span class="flex items-center gap-2"><i class="fa-solid fa-circle-check text-sky-600"></i> Genuine Hikvision &amp; Dahua</span>
+          <span class="flex items-center gap-2"><i class="fa-solid fa-circle-check text-sky-600"></i> 2-Year One-to-One Warranty</span>
+          <span class="flex items-center gap-2"><i class="fa-solid fa-circle-check text-sky-600"></i> Islandwide Installation</span>
         </div>
       </div>
 
       <div class="lg:col-span-5">
-        <div class="glass-card rounded-3xl overflow-hidden border border-white/10 shadow-2xl">
-          <div class="aspect-[4/3] bg-slate-900 overflow-hidden">
-            <img id="hero-image-el" src="assets/images/hero-cctv.jpg" alt="Midusara CCTV Surveillance" class="w-full h-full object-cover" />
-          </div>
-          <div class="p-5 sm:p-6 bg-slate-900/90 border-t border-white/10">
-            <div class="flex items-start justify-between gap-4">
-              <div>
-                <div class="text-[11px] font-mono-tech text-cyan-400 uppercase">Featured Package</div>
-                <h2 id="hero-feat-name" class="font-display font-bold text-lg text-white mt-0.5">Smart Villa 4-Cam 5MP AI Package</h2>
-                <p id="hero-feat-note" class="text-xs text-slate-400 mt-1">Includes 1TB WD Purple + Neat Conduit Installation</p>
-              </div>
-              <div class="text-right shrink-0">
-                <div id="hero-feat-price" class="font-display font-bold text-xl text-cyan-400">LKR 84,500</div>
-                <div id="hero-feat-oldprice" class="text-xs text-slate-500 line-through">LKR 96,000</div>
-              </div>
+        <div class="relative rounded-3xl p-4 glass-card glow-cyan">
+          <img id="hero-image" src="assets/hero-cctv.svg" alt="Midusara 4K AI CCTV Camera" class="w-full h-auto rounded-2xl" />
+          <div class="mt-4 grid grid-cols-3 gap-2 text-center bg-slate-50 p-3 rounded-2xl border border-slate-200">
+            <div>
+              <div class="text-sky-700 font-bold text-sm">4K UHD</div>
+              <div class="text-[11px] text-slate-500 font-medium">Crystal Clarity</div>
             </div>
-            <div class="mt-4 pt-4 border-t border-white/10 flex items-center justify-between gap-3">
-              <a href="packages.html" class="text-xs font-semibold text-cyan-400 hover:text-cyan-300">View Package Details →</a>
-              <button id="hero-feat-btn" type="button" data-add-cart="pkg-villa-4" class="px-4 py-2 rounded-xl bg-cyan-500 hover:bg-cyan-400 text-slate-950 font-bold text-xs transition-colors">
-                Add to Quote Cart
-              </button>
+            <div class="border-x border-slate-200">
+              <div class="text-emerald-600 font-bold text-sm">ColorVu</div>
+              <div class="text-[11px] text-slate-500 font-medium">24/7 Full Color</div>
+            </div>
+            <div>
+              <div class="text-blue-600 font-bold text-sm">Mobile App</div>
+              <div class="text-[11px] text-slate-500 font-medium">Live Anywhere</div>
             </div>
           </div>
         </div>
       </div>
     </div>
-  </section>
 
-  <!-- Categories Section -->
-  <section class="py-14 border-t border-white/10 bg-slate-900/30">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-8">
-        <div>
-          <div class="text-xs font-mono-tech text-cyan-400 uppercase tracking-wider">Hardware Categories</div>
-          <h2 class="font-display font-bold text-2xl sm:text-3xl text-white mt-1">Surveillance & Networking Gear</h2>
-        </div>
-        <a href="products.html" class="text-sm font-semibold text-cyan-400 hover:text-cyan-300">All Categories →</a>
-      </div>
+    <!-- STATS BAR -->
+    <div id="stats-grid" class="grid grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6 mt-16"></div>
+  </div>
+</section>
 
-      <div id="home-categories-grid" class="grid sm:grid-cols-2 lg:grid-cols-3 gap-4"></div>
-    </div>
-  </section>
-
-  <!-- Best Sellers Section -->
-  <section class="py-16 border-t border-white/10">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-8">
-        <div>
-          <div class="text-xs font-mono-tech text-cyan-400 uppercase tracking-wider">Popular Choices</div>
-          <h2 class="font-display font-bold text-2xl sm:text-3xl text-white mt-1">Best-Selling Cameras & Recorders</h2>
-        </div>
-        <a href="products.html" class="text-sm font-semibold text-cyan-400 hover:text-cyan-300">View Full Catalog →</a>
-      </div>
-
-      <div id="home-bestsellers-grid" class="grid sm:grid-cols-2 lg:grid-cols-4 gap-5"></div>
-    </div>
-  </section>
-
-  <!-- Packages Preview Section -->
-  <section class="py-16 border-t border-white/10 bg-slate-900/30">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-8">
-        <div>
-          <div class="text-xs font-mono-tech text-cyan-400 uppercase tracking-wider">Complete Solutions</div>
-          <h2 class="font-display font-bold text-2xl sm:text-3xl text-white mt-1">Turnkey CCTV Installation Packages</h2>
-        </div>
-        <a href="packages.html" class="text-sm font-semibold text-cyan-400 hover:text-cyan-300">Compare All Packages →</a>
-      </div>
-
-      <div id="home-packages-grid" class="grid lg:grid-cols-2 gap-6"></div>
-    </div>
-  </section>
-
-  <!-- Footer -->
-  <footer class="border-t border-white/10 bg-slate-950 py-12 text-sm text-slate-400">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-6">
+<!-- FEATURED PACKAGES -->
+<section class="py-16 bg-slate-100/70 border-y border-slate-200">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="flex flex-col md:flex-row md:items-end justify-between mb-12 gap-4">
       <div>
-        <div id="footer-brand-name" class="font-display font-bold text-base text-white">Midusara IT Solutions & CCTV</div>
-        <p id="footer-address" class="text-xs text-slate-400 mt-1">Sri Lanka</p>
-        <p id="footer-hours" class="text-xs text-slate-500 mt-0.5"></p>
+        <span class="text-sky-600 font-bold text-xs tracking-widest uppercase">Complete Turnkey Solutions</span>
+        <h2 class="font-display text-3xl sm:text-4xl font-bold text-slate-900 mt-1">Best-Selling CCTV Packages</h2>
       </div>
-      <div class="flex flex-wrap items-center gap-3">
-        <a id="bottom-wa-btn" href="https://wa.me/94773335283" target="_blank" rel="noopener noreferrer" class="px-4 py-2.5 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-bold text-xs transition-colors">
-          WhatsApp Quotation
-        </a>
-        <a href="contact.html" class="px-4 py-2.5 rounded-xl bg-white/5 hover:bg-white/10 border border-white/10 text-white font-semibold text-xs transition-colors">
-          Contact Us
-        </a>
-      </div>
+      <a href="packages.html" class="text-sky-600 hover:text-sky-700 font-bold text-sm flex items-center gap-2">
+        See All Packages &amp; Custom Quotes <i class="fa-solid fa-arrow-right"></i>
+      </a>
     </div>
-  </footer>
+    <div id="home-packages-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8"></div>
+  </div>
+</section>
 
-  <!-- Scripts -->
-  <script src="assets/js/data.js"></script>
-  <script src="assets/js/main.js"></script>
-  <script>
-    document.addEventListener("DOMContentLoaded", () => {
-      try {
-        const data = window.MIDUSARA_DATA || {};
-        const app = window.MidusaraApp || {};
-        const company = data.company || data.brand || {};
+<!-- FEATURED PRODUCTS -->
+<section class="py-20">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="flex flex-col md:flex-row md:items-end justify-between mb-12 gap-4">
+      <div>
+        <span class="text-sky-600 font-bold text-xs tracking-widest uppercase">Hardware Store</span>
+        <h2 class="font-display text-3xl sm:text-4xl font-bold text-slate-900 mt-1">Cameras, NVRs &amp; Networking Gear</h2>
+      </div>
+      <a href="products.html" class="text-sky-600 hover:text-sky-700 font-bold text-sm flex items-center gap-2">
+        Browse Full Catalog <i class="fa-solid fa-arrow-right"></i>
+      </a>
+    </div>
+    <div id="home-products-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6"></div>
+  </div>
+</section>
 
-        const formatMoney = (val) => {
-          const num = Number(val) || 0;
-          if (typeof app.formatLKR === "function") return app.formatLKR(num);
-          return "LKR " + num.toLocaleString("en-US");
-        };
+<!-- SERVICES OVERVIEW -->
+<section class="py-16 bg-slate-100/70 border-y border-slate-200">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="text-center max-w-2xl mx-auto mb-14">
+      <span class="text-sky-600 font-bold text-xs tracking-widest uppercase">End-to-End Expertise</span>
+      <h2 class="font-display text-3xl sm:text-4xl font-bold text-slate-900 mt-1">Security &amp; IT Engineering Services</h2>
+      <p class="text-slate-600 text-sm sm:text-base mt-3">From single-home CCTV setups to multi-floor corporate networks and biometric access control.</p>
+    </div>
+    <div id="home-services-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6"></div>
+  </div>
+</section>
 
-        // Mobile menu toggle
-        const mobileBtn = document.getElementById("mobile-menu-btn");
-        const mobileMenu = document.getElementById("mobile-menu");
-        if (mobileBtn && mobileMenu) {
-          mobileBtn.addEventListener("click", () => {
-            mobileMenu.classList.toggle("hidden");
-          });
-        }
+<!-- TESTIMONIALS -->
+<section class="py-20">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="text-center max-w-2xl mx-auto mb-12">
+      <span class="text-sky-600 font-bold text-xs tracking-widest uppercase">Trusted Across Sri Lanka</span>
+      <h2 class="font-display text-3xl sm:text-4xl font-bold text-slate-900 mt-1">What Our Clients Say</h2>
+    </div>
+    <div id="testimonials-grid" class="grid grid-cols-1 md:grid-cols-3 gap-6"></div>
+  </div>
+</section>
 
-        // Offer Banner
-        const offerEl = document.getElementById("offer-banner-text");
-        if (offerEl && company.offerBannerText) {
-          offerEl.textContent = company.offerBannerText;
-        }
-
-        // Brand / Footer sync
-        const navBrand = document.getElementById("nav-brand-name");
-        const footerBrand = document.getElementById("footer-brand-name");
-        const footerAddr = document.getElementById("footer-address");
-        const footerHours = document.getElementById("footer-hours");
-
-        if (navBrand && (company.name || company.shortName)) {
-          navBrand.textContent = company.name || company.shortName;
-        }
-        if (footerBrand && company.name) {
-          footerBrand.textContent = company.name;
-        }
-        if (footerAddr && company.address) {
-          footerAddr.textContent = company.address;
-        }
-        if (footerHours && company.workingHours) {
-          footerHours.textContent = company.workingHours;
-        }
-
-        // Hero sync
-        const heroObj = data.hero || {};
-        const badgeEl = document.getElementById("hero-badge-el");
-        const titleEl = document.getElementById("hero-title-el");
-        const subEl = document.getElementById("hero-subtitle-el");
-        const imgEl = document.getElementById("hero-image-el");
-
-        const badgeText = company.heroBadge || heroObj.badge;
-        if (badgeEl && badgeText) {
-          badgeEl.textContent = badgeText;
-        }
-
-        if (titleEl) {
-          if (company.heroTitle) {
-            titleEl.textContent = company.heroTitle;
-          } else if (heroObj.titleStart || heroObj.titleHighlight || heroObj.titleEnd) {
-            titleEl.innerHTML = `${heroObj.titleStart || ""}<span class="text-transparent bg-clip-text bg-gradient-to-r from-cyan-400 to-blue-500">${heroObj.titleHighlight || ""}</span>${heroObj.titleEnd || ""}`;
-          }
-        }
-
-        const subText = company.heroSubtitle || heroObj.subtitle;
-        if (subEl && subText) {
-          subEl.textContent = subText;
-        }
-
-        const heroImgSrc = company.heroImage || heroObj.image;
-        if (imgEl && heroImgSrc) {
-          imgEl.src = heroImgSrc;
-        }
-
-        // Stats sync safely
-        const statsArr = Array.isArray(data.stats)
-          ? data.stats
-          : (Array.isArray(heroObj.stats) ? heroObj.stats : []);
-        const statsEl = document.getElementById("hero-stats-el");
-        if (statsEl && statsArr.length > 0) {
-          const palette = ["text-white", "text-cyan-400", "text-emerald-400"];
-          statsEl.innerHTML = statsArr
-            .slice(0, 3)
-            .map((st, idx) => {
-              const cls = st && st.color ? st.color : palette[idx % palette.length];
-              return `
-                <div>
-                  <div class="font-display font-bold text-2xl ${cls}">${st && st.value ? st.value : ""}</div>
-                  <div class="text-xs text-slate-400">${st && st.label ? st.label : ""}</div>
-                </div>
-              `;
-            })
-            .join("");
-        }
-
-        // Featured package card sync safely
-        const packagesArr = Array.isArray(data.packages) ? data.packages : [];
-        const featPkg =
-          packagesArr.find((p) => p && p.id === heroObj.featuredPackageId) ||
-          packagesArr[1] ||
-          packagesArr[0];
-        if (featPkg) {
-          const featName = document.getElementById("hero-feat-name");
-          const featNote = document.getElementById("hero-feat-note");
-          const featPrice = document.getElementById("hero-feat-price");
-          const featOldPrice = document.getElementById("hero-feat-oldprice");
-          const featBtn = document.getElementById("hero-feat-btn");
-
-          if (featName && featPkg.name) featName.textContent = featPkg.name;
-          if (featNote) featNote.textContent = heroObj.featuredNote || featPkg.installNote || "";
-          if (featPrice && typeof featPkg.price !== "undefined") featPrice.textContent = formatMoney(featPkg.price);
-          if (featOldPrice) {
-            featOldPrice.textContent = featPkg.oldPrice ? formatMoney(featPkg.oldPrice) : "";
-          }
-          if (featBtn && featPkg.id) featBtn.setAttribute("data-add-cart", featPkg.id);
-        }
-
-        // WhatsApp button sync
-        const bottomWa = document.getElementById("bottom-wa-btn");
-        const phoneStr = company.phone || "";
-        const rawWa = company.whatsapp || company.whatsappNumber || phoneStr.replace(/\D/g, "");
-        const brandLabel = company.name || "Midusara IT Solutions & CCTV";
-        if (bottomWa && rawWa) {
-          bottomWa.href = `https://wa.me/${rawWa}?text=${encodeURIComponent(`Hello ${brandLabel}, I would like a CCTV quotation.`)}`;
-          if (phoneStr) bottomWa.textContent = `WhatsApp ${phoneStr}`;
-        }
-
-        // Categories render safely
-        const categoriesArr = Array.isArray(data.categories) ? data.categories : [];
-        const catGrid = document.getElementById("home-categories-grid");
-        if (catGrid && categoriesArr.length > 0) {
-          catGrid.innerHTML = categoriesArr
-            .map((c) => `
-              <a href="products.html?cat=${encodeURIComponent(c.id || "")}" class="glass-card rounded-2xl overflow-hidden group flex items-center gap-4 p-4">
-                <div class="w-24 h-24 rounded-xl overflow-hidden bg-slate-950 border border-white/10 shrink-0">
-                  <img src="${c.image || "assets/images/cat-bullet.jpg"}" alt="${c.name || ""}" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500" />
-                </div>
-                <div class="min-w-0 flex-1">
-                  <div class="text-[11px] font-mono-tech text-cyan-400 mb-0.5">${c.countLabel || ""}</div>
-                  <h3 class="font-display font-bold text-base text-white group-hover:text-cyan-400 transition-colors">${c.name || ""}</h3>
-                  <p class="text-xs text-slate-400 mt-1 line-clamp-2">${c.desc || ""}</p>
-                </div>
-              </a>
-            `)
-            .join("");
-        }
-
-        // Products render safely
-        const productsArr = Array.isArray(data.products) ? data.products : [];
-        const catCountEl = document.getElementById("catalog-count-label");
-        if (catCountEl) catCountEl.textContent = String(productsArr.length);
-
-        const bestGrid = document.getElementById("home-bestsellers-grid");
-        if (bestGrid && productsArr.length > 0 && typeof app.renderProductCard === "function") {
-          bestGrid.innerHTML = productsArr
-            .slice(0, 4)
-            .map((p) => app.renderProductCard(p))
-            .join("");
-        }
-
-        // Packages render safely
-        const pkgGrid = document.getElementById("home-packages-grid");
-        if (pkgGrid && packagesArr.length > 0) {
-          const featuredPkgs = packagesArr.slice(1, 3).length > 0
-            ? packagesArr.slice(1, 3)
-            : packagesArr.slice(0, 2);
-
-          pkgGrid.innerHTML = featuredPkgs
-            .map((pkg) => {
-              const includesList = Array.isArray(pkg.includes) ? pkg.includes : [];
-              return `
-                <div class="glass-card rounded-3xl p-6 sm:p-8 flex flex-col justify-between ${pkg.popular ? "border-cyan-500/40" : ""}">
-                  <div>
-                    <div class="flex items-center justify-between gap-4 mb-4">
-                      <span class="px-3 py-1 rounded-full text-xs font-mono-tech font-semibold ${
-                        pkg.popular
-                          ? "bg-cyan-500/20 text-cyan-300 border border-cyan-500/35"
-                          : "bg-white/5 text-slate-300 border border-white/10"
-                      }">${pkg.tier || "Package"}</span>
-                      <span class="text-xs font-mono-tech text-emerald-400">${pkg.cameras || ""}</span>
-                    </div>
-                    <div class="flex items-center gap-4 mb-5">
-                      <img src="${pkg.image || "assets/images/pkg-kit.svg"}" alt="${pkg.name || ""}" class="w-20 h-20 rounded-xl object-cover bg-slate-950 border border-white/10 shrink-0" />
-                      <div>
-                        <h3 class="font-display font-bold text-xl text-white">${pkg.name || ""}</h3>
-                        <div class="flex items-baseline gap-2.5 mt-1">
-                          <span class="font-display font-bold text-2xl text-cyan-400">${formatMoney(pkg.price)}</span>
-                          ${pkg.oldPrice ? `<span class="text-xs text-slate-500 line-through">${formatMoney(pkg.oldPrice)}</span>` : ""}
-                        </div>
-                      </div>
-                    </div>
-                    <ul class="space-y-2.5 mb-6">
-                      ${includesList
-                        .map((line) => `
-                          <li class="flex items-start gap-2.5 text-sm text-slate-300">
-                            <svg class="w-4 h-4 text-cyan-400 shrink-0 mt-0.5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
-                              <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
-                            </svg>
-                            <span>${line}</span>
-                          </li>
-                        `)
-                        .join("")}
-                    </ul>
-                  </div>
-                  <div class="pt-4 border-t border-white/10 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-                    <span class="text-xs text-slate-400">${pkg.installNote || ""}</span>
-                    <button type="button" data-add-cart="${pkg.id || ""}" class="px-5 py-2.5 rounded-xl bg-cyan-500 hover:bg-cyan-400 text-slate-950 font-bold text-sm transition-colors shrink-0">
-                      Add Package to Cart
-                    </button>
-                  </div>
-                </div>
-              `;
-            })
-            .join("");
-        }
-
-        if (typeof app.bindDynamicProductEvents === "function") {
-          app.bindDynamicProductEvents(document);
-        }
-      } catch (err) {
-        console.error("Home render error:", err);
-      }
-    });
-  </script>
+  </main>
+  <div id="main-footer"></div>
+  <script src="js/site-data.js"></script>
+  <script src="js/app.js"></script>
 </body>
 </html>

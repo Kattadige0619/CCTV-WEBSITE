@@ -8,8 +8,7 @@ MIDUSARA IT SOLUTIONS AND CCTV - DEPLOYMENT & SECURITY GUIDE
   exploits are possible.
 - Public pages ONLY read static data from `js/site-data.js`.
 - `admin.html` is kept ONLY on your local PC. DO NOT upload `admin.html`
-  to your live web hosting! Because `admin.html` is never on the internet,
-  no hacker or client can ever access the admin panel URL.
+  to your live web hosting!
 
 2. WHICH FILES TO UPLOAD TO YOUR LIVE HOSTING (cPanel / Netlify / GitHub / Cloudflare)
 --------------------------------------------------------------------------
