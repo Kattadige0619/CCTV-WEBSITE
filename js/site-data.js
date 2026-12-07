@@ -1,6 +1,6 @@
 // =========================================================================
 // MIDUSARA IT SOLUTIONS AND CCTV - MASTER SITE DATA FILE
-// Generated via Local Admin GUI on 12/7/2026, 8:00:12 AM
+// Generated via Local Admin GUI on 12/7/2026, 8:06:08 AM
 // =========================================================================
 
 window.MIDUSARA_DATA = {
@@ -20,7 +20,7 @@ window.MIDUSARA_DATA = {
     "phone": "+94 77 333 5283",
     "phone2": "+94 72 561 7808",
     "whatsapp": "94773335283",
-    "email": "ruwan",
+    "email": "ruwan.upullakmal@gmail.com",
     "address": "No. 62/D/3, Panamura, Embilipitiya, Sri Lanka",
     "workingHours": "Mon - Sun: 8:00 AM - 8:00 PM (24/7 Emergency Support)",
     "facebook": "https://facebook.com",
